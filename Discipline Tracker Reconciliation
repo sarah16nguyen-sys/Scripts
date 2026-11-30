@@ -1,0 +1,34 @@
+Compare the currently open discipline tracker against my emails and available returned discipline attachments from [START DATE] through [END DATE].
+
+Include disciplines issued by Sarah Nguyen and Diane Baranski.
+
+For each discipline, compare:
+Employee
+Clock Number
+Department
+Violation
+Discipline Level
+Date HR Issued
+Date Management Issued
+Date Returned
+Signed or Refused to Sign
+Current Status
+
+Classify every result as:
+Correctly Recorded
+Missing From Tracker
+Tracker Date Incorrect
+Discipline Level Mismatch
+Missing Return Status
+Returned Document Found
+Possible Duplicate
+Needs Review
+
+Do not edit the workbook.
+
+Provide:
+1. Rows that should be added
+2. Existing rows that should be corrected
+3. Returned disciplines that should be marked complete
+4. Outstanding disciplines that still require follow-up
+5. A copy-and-paste-ready correction table
