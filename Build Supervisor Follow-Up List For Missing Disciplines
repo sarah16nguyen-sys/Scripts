@@ -1,0 +1,23 @@
+Review discipline issuance emails from [START DATE] through [END DATE] and identify every discipline that was sent to management but does not have a later returned signed or refused-to-sign document.
+
+For each outstanding discipline, provide:
+Employee
+Supervisor
+Discipline Level
+Violation
+Date HR Sent It
+Date Management Was Asked to Issue It
+Number of Calendar Days Outstanding
+Most Recent Follow-Up
+Reason for Delay, if known
+Recommended Follow-Up Date
+
+Exclude:
+Disciplines returned signed
+Disciplines returned as refused to sign
+Disciplines cancelled or withdrawn
+Items pending an approved FMLA, leave, investigation, or other documented review
+
+Group the results by supervisor so I can send one consolidated follow-up to each supervisor.
+
+After the table, draft a short professional follow-up message for each supervisor. Do not send the emails or create Outlook drafts unless I specifically ask.
