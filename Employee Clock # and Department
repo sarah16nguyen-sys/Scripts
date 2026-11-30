@@ -1,0 +1,13 @@
+Using the currently open seniority roster, find [EMPLOYEE NAME OR CLOCK NUMBER].
+
+Return only:
+Employee Name: [Name]
+Clock #: [four-digit clock number]
+Department: [department code and department name, if listed]
+Position: [job title]
+Hire Date: [date, if listed]
+Department Date: [date, if listed]
+
+Match exact names first. If I provide a clock number, match the exact four-digit value. If there are multiple possible matches, list the possible matches and do not guess.
+
+Respond only in chat and do not modify the workbook.
