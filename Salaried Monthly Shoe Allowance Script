@@ -6,4 +6,5 @@ Pull data from the attached Safety Shoe Allowance file, sheet "Latrobe Salary 26
 - Column A (Name): Transform from "LAST, FIRST MI" to "FIRST LAST" all caps, no middle initial
 - Column B (U number): 5-digit number from source column A
 - Column C (Amount): Value from month column, capped at $200
+- Column D (Location): Name of Sheet Data was found, example : Greg Sisak "LATROBE", Todd Irwin "SANDYCREEK", and Jeremy Grote "WAUSEON" 
 - Start entering data at row 3  
