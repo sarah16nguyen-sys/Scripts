@@ -1,0 +1,21 @@
+Using the uploaded Master Vacation Weeks workbook and Single Day Vacation workbook, determine which employees are scheduled for vacation on [DATE].
+
+For the Master Vacation Weeks workbook, treat the applicable week as covering the requested date. For the Single Day Vacation workbook, include only records matching the requested date.
+
+Combine the two sources and remove duplicate employees. If an employee appears in both sources for the same date, list the employee once and identify both sources.
+
+Return a table with:
+Employee Name
+Department, if available
+Vacation Type
+Vacation Date or Week
+Source Workbook
+
+Use these Vacation Types:
+Full Vacation Week
+Single-Day Vacation
+Both Sources
+
+At the end, provide the total number of unique employees scheduled for vacation.
+
+Do not include pay-in-lieu weeks unless the workbook clearly shows that the employee will be absent. Do not guess when names differ between files; flag those records for review.
