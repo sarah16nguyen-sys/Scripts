@@ -1,0 +1,25 @@
+Using the employee’s attendance history, disciplinary-action tracker, returned discipline documents, and applicable attendance policy, determine the employee’s current confirmed attendance-discipline history.
+
+Employee: [EMPLOYEE NAME]
+Current occurrence: [REASON, DATE, AND HOURS]
+
+Create a chronological table containing:
+Occurrence Date
+Violation
+Discipline Level
+Date HR Issued
+Date Management Issued
+Return Status
+Whether Signed or Refused
+Whether the Discipline Is Still Active
+Source
+
+Do not count drafts, proposed disciplines, unissued documents, or duplicate copies.
+
+After listing the history, identify:
+Most Recent Confirmed Discipline
+Current Occurrence
+Next Sequential Discipline Level Under the Documented Process
+Information That Must Be Verified Before Issuance
+
+Do not make the final employee-relations decision. If the records do not clearly support the next level, state that HR review is required.
