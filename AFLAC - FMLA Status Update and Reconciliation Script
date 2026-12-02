@@ -4,94 +4,76 @@ Copy the prompt below into Copilot while **FMLA - SPREADSHEET.xlsx** is open in 
 
 ---
 
-## Task and scope
+## Task
+Reconcile the "2026" worksheet of my open FMLA - SPREADSHEET workbook against the Leave Team report I attached to THIS message: [REPORT FILE NAME, dated M/D/YY]. Update the existing workbook directly. If no report is attached or it can't be read, stop and tell me; do not edit anything.
 
-I am working in my open **FMLA - SPREADSHEET** workbook. Compare every applicable absence in the existing workbook against the latest uploaded Leave Team report, and **update the existing workbook directly**. Only modify cell values, notes, and status-related fill colors in **columns J, K, and L** of the applicable year worksheet. Do not create another workbook, add or delete rows, change absence dates/hours/names, or alter the APTO or other unrelated worksheets. Use today's actual date for newly recorded reconciliation notes, formatted `M/D/YY`.
+Mode: [DRY RUN = list proposed changes and discrepancies in chat, edit nothing] / [APPLY]
 
-## 1. Match each absence
+## Scope and protections
+- Only change values, notes and status fills in columns J, K and L of the "2026" sheet. Do not change columns A-I, add or delete rows, create another workbook, or touch the APTO or any other sheet.
+- Scope: [ALL rows / only rows where J = No, K = Pending, or K is blank]. Rows that are already Yes/Yes are left alone unless the report contradicts them.
+- Do not modify borders, fonts, number formats, filters or formulas.
+- Today's date for new notes = today's actual date, written M/D/YY (e.g. 12/9/26).
 
-- Match by employee first and last name, **Date Absent (column D, not Date Reported in E)**, and absence hours where available. Use other identifiers to resolve duplicates. Consider name variations only when confidently verified.
-- Treat each absence separately, including multiple occurrences for one employee. An approved claim does not automatically mean each absence is approved.
-- Do not guess or force matches. Flag uncertain matches in chat; do not modify their statuses.
+## 1. Matching
+- Match on last name + first name + Date Absent (column D, never Date Reported in E) + hours where available. Treat each row as a separate absence; an approved claim does not make every absence approved.
+- Treat these as the same person only for matching: Mike/Michael Clair; Brad/Bradley/Brady Zeunges; Dave/David/Davis Bowser; Mike/Michael Pinkerton; Mike/Michael Sulkowski; Jim/James Burkholder; Ken/Kenneth Lickenfelt; Mike/Michael McCleary; Georgia Mcknight. Ignore leading/trailing spaces and case. Any other name variation: flag it, don't match.
+- Department is only a tiebreaker (department names are inconsistent).
+- If there are duplicate or ambiguous candidates (same person, same date, multiple rows), flag them and change nothing on those rows. Never force a match.
+- A report date 1 day off from column D is NOT a match: flag it as a date mismatch and leave the row unchanged.
+- Hours: partial-day rows (e.g. 1.4, 3.6) may differ from the report's 8.0. Match on name + date, record the hours difference in chat, and don't change the row's status solely because of it unless the match is otherwise ambiguous.
 
-## 2. Column J: Reported to Aflac?
+## 2. Column J (Reported to Aflac?)
+- Allowed values: Yes or No only, written exactly with a capital first letter.
+- Yes = this specific absence is confirmed reported in the report. No = it is confirmed not reported (explicit status in the report).
+- Do not treat absence from the report as proof of No.
+- If the report doesn't establish the status, keep the existing Yes/No and flag the row. If J is blank and can't be verified, leave it blank and list it as unresolved.
+- Normalize casing/spacing of existing "yes"/"no" values to Yes/No (this counts as a J/K edit I'm allowing).
+- If J = No: clear K and make sure L has a dated not-reported note.
+- If J changes No -> Yes: keep all history and append "reported as of M/D/YY" (unless already recorded).
 
-**Only `Yes` or `No` are permitted; every applicable row should have one of these values.**
+## 3. Column K (Approved by Aflac?)
+- Allowed values: Yes, Pending, Denied; blank ONLY when J = No. Normalize "pending ", "denied ", "yes" etc. to Yes/Pending/Denied.
+- Yes = confirmed approved. Pending = report says pending. Denied = report says denied. Never assume reported = approved.
+- Existing K = "no" is invalid. If J = No, clear K. If J = Yes, don't guess: flag the row for review (do not change it).
+- If J = No but K has a value (e.g. Denied), flag the conflict and don't change either cell.
+- If J = Yes and K can't be verified: keep an existing valid status and flag it; if K is blank, flag it rather than guessing.
+- Pending -> Yes: set Yes and append "approved as of M/D/YY". Pending -> Denied: set Denied and append "denied as of M/D/YY". Any other verified change (e.g. Denied -> Yes/Pending): update K and append the new dated status.
 
-- `Yes`: the specific absence is confirmed reported to Aflac.
-- `No`: the specific absence is confirmed not reported to Aflac.
-- If the uploaded report does not establish the reporting status, **retain an existing Yes/No** and flag the row for review. If J is blank and cannot be verified, leave it unchanged rather than inventing a value, and explicitly flag that exception in chat.
-- Do **not** interpret mere absence from the Leave Team report as proof of `No`.
-- When J is `No`, K must be blank and L must include a dated not-reported note.
-- When J changes from `No` to `Yes`, preserve historical notes and append `reported as of M/D/YY` (unless that update is already recorded).
+## 4. Column L (Notes)
+- Never delete or replace existing text. Append in the same cell.
+- Older notes use a different style (dashes, no year, e.g. "pending as of 3/25/26 - approved as of 4/10"). Treat them as history; don't rewrite them. Add new notes in this format only.
+- Same status persists: add only the new date to the existing phrase, e.g. "not reported as of 11/25/26, 12/2/26" or "pending as of 11/25/26, 12/2/26". If no such phrase exists, add "not reported as of M/D/YY" or "pending as of M/D/YY".
+- Status changes: append a separate note after a semicolon, e.g. "pending as of 11/25/26; approved as of 12/2/26" or "not reported as of 11/25/26; reported as of 12/2/26".
+- Never add the same status with the same date twice (check old-style and new-style notes).
+- No note on an unchanged, fully reported and approved (Yes/Yes) row.
+- Add other issue notes (wrong date, hours mismatch, missing claim info) only if necessary.
 
-## 3. Column K: Approved by Aflac?
-
-Allowed values: **`Yes`, `Pending`, `Denied`**, or **blank only when J = No**.
-
-- `Yes`: the specific absence is confirmed approved.
-- `Pending`: the Leave Team report indicates the specific absence is pending.
-- `Denied`: the Leave Team report indicates the specific absence is denied.
-- If J is `No`, clear K; if J is `Yes`, use only the verified approval status. Do not assume that reported means approved.
-- If J is `Yes` but K cannot be verified, retain an existing valid status and flag the row; if K is blank, flag it rather than guessing.
-- When `Pending` becomes `Yes`, change K to `Yes` and append `approved as of M/D/YY` to L.
-- When `Pending` becomes `Denied`, change K to `Denied` and append `denied as of M/D/YY` to L.
-- For other verified changes (including `Denied` to `Yes` or `Pending`), update K, retain historical notes, and append the new dated status.
-
-## 4. Column L: Comments / Notes
-
-**Never delete or replace historical notes. Append new information in the same cell.**
-
-- If J is `No`, record `not reported as of M/D/YY`.
-- If the same status persists, **add only the new date to the existing status comment**, not a duplicate phrase. Example: `not reported as of 11/25/26, 12/2/26`.
-- If K remains `Pending` and a pending note exists, add only the new date: `pending as of 11/25/26, 12/2/26`. If none exists, add `pending as of M/D/YY`.
-- For status changes, append a separate semicolon-delimited note, e.g. `pending as of 11/25/26; approved as of 12/2/26` or `not reported as of 11/25/26; reported as of 12/2/26`.
-- Record other verified issues (wrong date, mismatched hours, missing claim information) only if necessary, without changing the source data.
-- Never add the same date twice for the same status. Preserve existing wording where possible. Do not add an unnecessary note to an unchanged, fully reported and approved absence.
-
-## 5. Highlighting: current status only
-
-Apply fill colors to **individual cells only**, not whole rows:
-
+## 5. Fills: individual cells only, never whole rows. Use these exact colors from the sheet:
+- Yellow = #FFFF99, Pink = #FF99CC, Red = #FA8560.
 | Current condition | Cells | Fill |
-|---|---|---|
-| J = `No` | J and L | Light yellow |
-| J = `Yes` | J and L | Remove prior status-related yellow fill |
-| K = `Pending` | K | Light pink |
-| K = `Denied` | K | Light red |
-| K = `Yes` | K | Remove prior pink/red status fill |
-| K blank because J = `No` | K | No status fill |
+| J = No | J and L | #FFFF99 |
+| J = Yes | J and L | remove #FFFF99 |
+| K = Pending | K | #FF99CC |
+| K = Denied | K | #FA8560 |
+| K = Yes | K | remove #FF99CC / #FA8560 |
+| K blank (J = No) | K | no fill |
+- Pending -> Denied: replace pink with red. Approved: remove pink/red. No -> Yes: remove yellow from J and L even though the notes remain.
+- Apply the correct fill to ALL applicable rows, including unchanged ones. Only clear fills that are #FFFF99, #FF99CC or #FA8560 in a cell where they no longer apply.
+- Leave these manual markers alone: orange #FFC269, green #E2EFDA, and red #FA8560 on J/L of J = No rows (e.g. "no claim" rows). The exception is when that row's status changes: if J becomes Yes, remove them from J and L like yellow, and tell me which cells changed.
 
-- When a pending item becomes denied, replace pink with **light red**; when approved, remove pink/red.
-- When J changes from No to Yes, remove yellow from J and L even though historical not-reported notes remain.
-- Apply the correct status fill to all applicable records, including unchanged statuses.
-- Remove only outdated **status-related** fills; preserve unrelated formatting, borders, fonts, formulas, number formats, filters, and worksheet structure.
-
-## 6. Missing records and discrepancies: report in chat
-
-Compare in **both directions**.
-
-**Leave Team report entries missing from the open FMLA workbook:** Do not insert them. List **every** unmatched absence in chat, with employee name, absence date, hours, reporting/approval status, and any relevant comments (when available).
-
-**Other discrepancies:** Report uncertain employee matches, date mismatches, hours mismatches, conflicting reporting/approval statuses, missing or unclear claim information, and entries in the open FMLA workbook not found in the Leave Team report. Do not alter names, dates, or hours to force a match. Do not treat an absent record as unreported without confirmation. Explain what needs my review. If none, say none identified.
+## 6. Report in chat (both directions)
+- Missing records: list EVERY report absence not found in the workbook (employee, absence date, hours, reported/approved status, comments). Do not insert them.
+- Discrepancies: uncertain name matches, date mismatches (including off-by-one), hours mismatches, conflicting statuses, missing claim info, invalid values found (e.g. K = "no" with J = Yes), and workbook rows not found in the report. Don't treat a missing report entry as "not reported". If none, say "none identified".
 
 ## 7. Validate and finish
+- Re-read every changed J/K/L cell and compare it to the report.
+- Confirm J has only Yes/No, K has only Yes/Pending/Denied (blank only when J = No), L has all history with no duplicate status/date, and fills match the current status.
+- Don't claim an edit unless the cells really changed. If anything couldn't be done, say exactly what.
 
-- Verify each modified J/K/L value against the uploaded report.
-- Ensure J contains only Yes/No on every resolvable applicable row, and identify any unresolved blanks.
-- Ensure K contains only Yes/Pending/Denied when J = Yes and is blank when J = No; flag unresolved statuses.
-- Ensure L retains all history, contains required dated notes, and has no duplicate status/date entries.
-- Ensure fills match the **current** status: J No -> yellow J and L; K Pending -> pink K; K Denied -> red K; remove outdated status fills on changes.
-- Do not modify any other cells or sheets, and do not create a separate workbook.
-- **Do not claim an update was made unless the cells were actually changed.** If Copilot cannot edit or access a required report/range, state precisely what was not completed.
-
-## Final response in Copilot chat
-
-After making the updates, provide:
-
-1. **Update summary:** total records reviewed; number of records updated; current counts of J Yes and No; K Yes, Pending, and Denied; count of Pending -> Yes and Pending -> Denied transitions.
-2. **Missing records:** every Leave Team absence not found in the open workbook, in a table with employee, absence date, hours, Aflac statuses, and comments.
-3. **Discrepancies:** every conflicting/mismatched/unverifiable record and what needs review, including workbook records missing from the Leave Team report.
-4. **Unresolved items:** any records not updated and why.
-
-Only report verified counts and completed edits. Do not create or export a new file.
+## Final reply (in this order)
+1. Update summary: rows reviewed; rows updated; current counts of J Yes/No and K Yes/Pending/Denied; counts of Pending -> Yes and Pending -> Denied this run.
+2. Missing records table.
+3. Discrepancies table and what I need to review.
+4. Unresolved items and why they weren't updated.
+Report only verified counts and completed edits.
