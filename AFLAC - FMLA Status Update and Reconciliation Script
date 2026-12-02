@@ -57,10 +57,11 @@ Mode: [DRY RUN = list proposed changes and discrepancies in chat, edit nothing] 
 | K = Pending | K | #FF99CC |
 | K = Denied | K | #FA8560 |
 | K = Yes | K | remove #FF99CC / #FA8560 |
-| K blank (J = No) | K | no fill |
+| K blank (J = No) | K | no status fill (remove #FFFF99 / #FF99CC / #FA8560 from K) |
 - Pending -> Denied: replace pink with red. Approved: remove pink/red. No -> Yes: remove yellow from J and L even though the notes remain.
-- Apply the correct fill to ALL applicable rows, including unchanged ones. Only clear fills that are #FFFF99, #FF99CC or #FA8560 in a cell where they no longer apply.
-- Leave these manual markers alone: orange #FFC269, green #E2EFDA, and red #FA8560 on J/L of J = No rows (e.g. "no claim" rows). The exception is when that row's status changes: if J becomes Yes, remove them from J and L like yellow, and tell me which cells changed.
+- Apply the correct fill to ALL applicable rows, including unchanged ones.
+- Leave all other existing fills exactly as they are, including orange #FFC269, green #E2EFDA, and red #FA8560 on J/L of J = No rows (e.g. "no claim" rows). Do not recolor them to yellow, and do not remove them, even if a row's status changes. If a row with one of these fills changes status (e.g. J No -> Yes), list the row in chat so I can decide; do not change its fill.
+- Only add or remove #FFFF99, #FF99CC and #FA8560 on K (and #FFFF99 on J and L) according to the table above. Never overwrite another color with these. Treat #FA8560 as a status fill only when it is on column K.
 
 ## 6. Report in chat (both directions)
 - Missing records: list EVERY report absence not found in the workbook (employee, absence date, hours, reported/approved status, comments). Do not insert them.
@@ -75,5 +76,7 @@ Mode: [DRY RUN = list proposed changes and discrepancies in chat, edit nothing] 
 1. Update summary: rows reviewed; rows updated; current counts of J Yes/No and K Yes/Pending/Denied; counts of Pending -> Yes and Pending -> Denied this run.
 2. Missing records table.
 3. Discrepancies table and what I need to review.
+4. Unresolved items and why they weren't updated.
+Report only verified counts and completed edits.
 4. Unresolved items and why they weren't updated.
 Report only verified counts and completed edits.
