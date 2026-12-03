@@ -1,92 +1,85 @@
-ROLLING CALENDAR-YEAR REPORTING RULES
+WEEKLY LEAVE OF ABSENCE DATABASE UPDATE
+PERMANENT MASTER WORKBOOK
+VERSION 2.0 – ROLLING CALENDAR-YEAR REPORTING
+
+==================================================
+SECTION 1: OBJECTIVE
+==================================================
+
+Update my existing Weekly Leave Report Database
+using the newest Leave of Absence report provided
+by Nancy and the Leave Administration team.
 
 IMPORTANT:
 
-The new Leave Administration report contains
-a rolling calendar year's worth of information.
+This is a permanent master database.
 
-The Master Leave Database is a permanent
-historical database and must not be limited
-to the rolling reporting period.
+The new report contains a rolling calendar year's
+worth of leave information.
 
-Each week, compare the newest report against
-the existing master database.
+The master database must preserve all historical
+records, including records that eventually fall
+outside the rolling reporting period.
 
-1. NEW RECORDS
+DO NOT create a new workbook.
+DO NOT recreate existing worksheets.
+DO NOT replace the existing database.
+DO NOT delete historical records.
 
-Identify any claims, intermittent occurrences,
-or frequency and duration records that appear
-in the new report but do not already exist
-in the master database.
+The purpose of this weekly update is to:
 
-Add these records without creating duplicates.
+1. Add newly reported leave claims.
+2. Update existing claim information.
+3. Add new intermittent absence occurrences.
+4. Update existing intermittent occurrences.
+5. Update frequency and duration certifications.
+6. Identify changes since the previous report.
+7. Record previous and updated values.
+8. Identify claims requiring HR review.
+9. Preserve historical records indefinitely.
+10. Prevent duplicate or incorrect records.
+11. Maintain a permanent history of changes.
+12. Refresh the weekly review worksheets.
 
-2. EXISTING RECORDS
+The existing master workbook serves as the
+previous reporting period.
 
-Identify records appearing in both the new
-report and the master database.
+Only the newest Leave Administration report
+is required for each weekly update.
 
-Compare their information.
 
-If nothing changed, preserve the record.
+==================================================
+SECTION 2: REVIEW EXISTING WORKBOOK
+==================================================
 
-If information changed, record the previous
-and new values in Changes from Previous Report
-before updating the existing record.
+Before making changes, review these worksheets:
 
-3. HISTORICAL RECORDS
+- Claims Master
+- Freq & Duration (Intermittent)
+- All Intermittent Days
+- Weekly Review- Continuous
+- Weekly Review- Intermittent
+- Changes from Previous Report
+- Update Log
+- Settings
+- Update Rules
+- Column Dictionary
 
-Never delete historical records simply because
-they no longer appear in the newest report.
+Read the existing Update Rules, Settings,
+and Column Dictionary before processing.
 
-The master database must preserve information
-from all previously processed reports.
+These worksheets contain the established
+database structure, matching rules,
+column definitions, and reporting parameters.
 
-4. RECORDS OUTSIDE THE ROLLING WINDOW
+Use the existing column names and order.
 
-Determine the reporting period covered by
-the new report.
+Do not rename worksheets or columns.
 
-If an existing record no longer appears because
-it falls outside the reporting period, preserve
-the record without flagging it as an unexpected
-missing claim.
+Do not overwrite existing formulas.
 
-Do not assume that an old claim is closed.
+Do not modify Settings, Update Rules,
+or Column Dictionary unless I specifically
+request changes.
 
-Do not determine whether a claim falls outside
-the reporting window solely from its Start Date.
-
-Use the report's documented inclusion rules
-and the relevant record dates.
-
-If the reason for disappearance cannot be
-confirmed, flag the record for manual review.
-
-5. RECORDS MISSING WITHIN THE REPORTING WINDOW
-
-If an existing record should still appear
-within the current report's coverage but is
-missing, flag it for review.
-
-Do not delete the record.
-
-Do not automatically change its claim status.
-
-6. WEEK-OVER-WEEK CHANGES
-
-The Changes from Previous Report worksheet
-must record only genuine new information,
-changes, and report-presence transitions.
-
-Do not repeatedly log unchanged historical
-records.
-
-7. PERMANENT HISTORY
-
-The master database must continue accumulating
-historical claims and occurrences beyond
-the rolling calendar-year reporting period.
-
-Never replace the master database with only
-the records contained in the newest report.
+If any instruction conflicts with the
