@@ -1,0 +1,13 @@
+Load the 'Intermittent Days' tab of the attached leave report (Latrobe 12-2-26.xlsx) into the 'All Intermittent Days' table (tblIntDays). One-time baseline load. Do not create tabs, rename anything, or change any other tab.
+
+1. Read only columns A to P of the report tab. The rest of that sheet is empty.
+2. Match to the table headers by name (see 'Column Dictionary'). EIN becomes U#. 'Employee Full Name' is 'Last, First': split at the first comma into Employee Last Name and Employee First Name. Work_State goes to Work State.
+3. Earnings Basis is not on this tab. Look it up from the 'Claims Master' tab by U#. If a U# is not found, leave it blank and tell me.
+4. Location: relabel using Settings > tblLocationMap and keep the original code in 'Location Code (Raw)'. Never guess a label.
+5. Data types: U# number; Case Number and Claim Number text (keep leading zeros); Absence Occurrence Date a real date; blank stays blank.
+6. Tracking columns: Record Status = Active; First Seen, Last Seen and Last Changed Report Date = 12/2/2026; Source Report File = the file name. Do not write the Record Key column (formula).
+7. Keep every row (expect 428: 406 Approved, 15 Denied, 7 Pending). Do not combine rows. Two entries for the same employee on the same date are not duplicates. Remove only rows identical in every field (expect none).
+8. Sort A to Z by Employee Last Name, then First Name, then U# ascending. No colors.
+9. Do not touch the formulas in 'Weekly Review- Intermittent' (cells A2 and J2).
+
+When done, tell me: rows loaded by status, any U# with no Earnings Basis, and what 'Weekly Review- Intermittent' now shows. About 23 rows are expected as of 12/3/2026, with 6 of the 7 Pending days labeled 'Pending More Than 14 Days'.
