@@ -1,0 +1,77 @@
+// ---- Settings ----
+const SOURCE = "2026";
+const TARGET = "Updates to Send Out";
+const MONTHS_BACK = 2; // previous months to include besides the current one
+const AS_OF = ""; // "" = today; or "2026-12-02" to run as of another date
+// Sheet1 column -> "2026" column (A=0): Last, First, Dept, Date, Hours(H), Reported(J), Approved(K), Note(L), Comments(I)
+const COLMAP = [0, 1, 2, 3, 7, 9, 10, 11, 8];
+const HEADERS = ["Last Name", "First Name", "Dept", "Date Absent", "Hours",
+"Reported to Aflac?", "Approved by Aflac?", "Note", "Additional Comments"];
+// -------------------------
+
+function serial(d: Date): number {
+return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 86400000);
+}
+
+function main(workbook: ExcelScript.Workbook) {
+const today = AS_OF? new Date(AS_OF + "T00:00:00"): new Date();
+const start = serial(new Date(today.getFullYear(), today.getMonth() - MONTHS_BACK, 1));
+const end = serial(new Date(today.getFullYear(), today.getMonth() + 1, 0));
+
+const s = workbook.getWorksheet(SOURCE);
+const src = s.getUsedRange().getValues();
+
+// 1) pick the rows: "No" or blank, inside the date window
+const rows: (string | number | boolean)[][] = [];
+const srcIdx: number[] = [];
+for (let i = 1; i < src.length; i++) {
+const r = src[i];
+const d = r[3];
+const rep = String(r[9]).trim().toLowerCase();
+if (rep!== "no" && rep!== "") continue;
+if (String(r[0]).trim() === "") continue;
+if (typeof d!== "number" || d < start || d > end) continue;
+rows.push(COLMAP.map(c => r[c]));
+srcIdx.push(i);
+}
+
+// 2) reset the target sheet (created if it doesn't exist)
+let t = workbook.getWorksheet(TARGET);
+if (!t) t = workbook.addWorksheet(TARGET);
+t.getRange("A1:I2000").clear(ExcelScript.ClearApplyTo.all);
+t.getRange("A1:I1").setValues([HEADERS]);
+if (rows.length > 0) t.getRangeByIndexes(1, 0, rows.length, 9).setValues(rows);
+
+// 3) copy formatting from the 2026 sheet: header, column widths, and each row's own formats
+const headerHeight = s.getRange("A1").getFormat().getRowHeight();
+COLMAP.forEach((sc, tc) => {
+t.getRangeByIndexes(0, tc, 1, 1).copyFrom(s.getRangeByIndexes(0, sc, 1, 1), ExcelScript.RangeCopyType.formats);
+t.getRangeByIndexes(0, tc, 1, 1).getFormat().setColumnWidth(s.getRangeByIndexes(0, sc, 1, 1).getFormat().getColumnWidth());
+});
+t.getRange("1:1").getFormat().setRowHeight(headerHeight);
+srcIdx.forEach((si, k) => {
+COLMAP.forEach((sc, tc) => {
+t.getRangeByIndexes(k + 1, tc, 1, 1).copyFrom(s.getRangeByIndexes(si, sc, 1, 1), ExcelScript.RangeCopyType.formats);
+});
+});
+
+// 4) borders on every cell (header + all data rows) - applied last so nothing overwrites them
+const all = t.getRangeByIndexes(0, 0, rows.length + 1, 9);
+const edges = [
+ExcelScript.BorderIndex.edgeTop, ExcelScript.BorderIndex.edgeBottom,
+ExcelScript.BorderIndex.edgeLeft, ExcelScript.BorderIndex.edgeRight,
+ExcelScript.BorderIndex.insideHorizontal, ExcelScript.BorderIndex.insideVertical
+];
+edges.forEach(e => {
+const b = all.getFormat().getRangeBorder(e);
+b.setStyle(ExcelScript.BorderLineStyle.continuous);
+b.setWeight(ExcelScript.BorderWeight.thin);
+b.setColor("#000000");
+});
+
+// 5) freeze the header row like the 2026 sheet
+t.getFreezePanes().unfreeze();
+t.getFreezePanes().freezeRows(1);
+
+console.log(rows.length + " rows written to " + TARGET);
+}
