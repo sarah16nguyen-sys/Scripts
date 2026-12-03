@@ -83,3 +83,1151 @@ or Column Dictionary unless I specifically
 request changes.
 
 If any instruction conflicts with the
+existing workbook structure, stop and
+explain the conflict before proceeding.
+
+
+==================================================
+SECTION 3: VALIDATE THE NEW REPORT
+==================================================
+
+Identify the newest uploaded Leave of Absence
+report.
+
+The report should contain:
+
+1. Absence Snapshot Report
+2. Occurrence Report - F&D
+3. Intermittent Days
+
+Verify that each required worksheet exists.
+
+Verify that the required columns are present.
+
+Identify the Report Date from the file name.
+
+Use the current date as the Run Date,
+consistent with Settings.
+
+Compare the new Report Date against the
+latest successfully processed Report Date
+in Update Log.
+
+If the report has already been processed
+or is older than the latest report,
+STOP without making changes.
+
+If the report date cannot be determined,
+ask me for clarification.
+
+Count the records in each source worksheet.
+
+Compare the counts against the previous
+successful import.
+
+If any source worksheet has a row-count
+difference greater than 25%, STOP and
+report the discrepancy.
+
+Do not assume that a large difference
+represents deleted records.
+
+If validation fails, do not partially
+update the workbook.
+
+
+==================================================
+SECTION 4: ROLLING CALENDAR-YEAR REPORTING
+==================================================
+
+IMPORTANT:
+
+The new Leave Administration report contains
+a rolling calendar year's worth of information.
+
+The Master Leave Database is a permanent
+historical database.
+
+It must NOT be limited to the rolling
+reporting period.
+
+Each week, compare the newest report against
+the existing master database.
+
+The newest report is a snapshot of information
+available within its reporting period.
+
+It is NOT a replacement for the master database.
+
+
+4.1 NEW RECORDS
+
+Identify claims, intermittent occurrences,
+and frequency and duration records that
+appear in the new report but do not
+already exist in the master database.
+
+Add these records without creating duplicates.
+
+Do not assume that every row in the new
+report represents new information.
+
+
+4.2 EXISTING RECORDS
+
+Identify records appearing in both the
+new report and the master database.
+
+Compare their information.
+
+If nothing changed, preserve the record.
+
+If information changed:
+
+1. Capture the previous value.
+2. Capture the new value.
+3. Record the change in Changes from
+   Previous Report.
+4. Update the existing master record.
+5. Update the applicable tracking dates.
+
+Do not create change-log entries for
+unchanged information.
+
+
+4.3 HISTORICAL RECORDS
+
+Never delete historical records simply
+because they no longer appear in the
+newest report.
+
+The master database must preserve
+information from all previously
+processed reports.
+
+Historical records may extend beyond
+the rolling calendar-year period.
+
+Do not automatically archive, delete,
+or overwrite these records.
+
+
+4.4 RECORDS OUTSIDE THE ROLLING WINDOW
+
+Determine the reporting period covered
+by the new report.
+
+Use the report's documented inclusion
+rules to determine whether an existing
+record is expected to appear.
+
+Do not determine whether a claim falls
+outside the reporting period solely
+from its Start Date.
+
+For intermittent occurrences, use the
+Absence Occurrence Date when the source
+report's inclusion rules confirm that
+occurrences are filtered by that date.
+
+For claims and certifications, consider
+the applicable dates and source
+report inclusion rules.
+
+If an existing record no longer appears
+because it has moved outside the rolling
+reporting period:
+
+- Preserve the record.
+- Preserve its historical information.
+- Do not delete it.
+- Do not assume the claim is closed.
+- Do not classify it as an unexpected
+  missing record.
+- Do not repeatedly flag it each week.
+
+If the workbook supports a historical
+or out-of-window Record Status, use the
+established value.
+
+Otherwise, preserve the existing status
+and report the record as outside the
+reporting window in the update summary.
+
+Do not invent a new Record Status value
+without an established rule.
+
+
+4.5 RECORDS MISSING WITHIN THE WINDOW
+
+If an existing record should still
+appear within the current reporting
+period but is missing:
+
+Flag the record for manual review.
+
+Do not delete it.
+
+Do not automatically change Claim Status
+or Case Status.
+
+Use the established Record Status:
+
+"Missing on Latest Report"
+
+Record the transition in
+Changes from Previous Report.
+
+If the record was already marked missing
+during the previous update, do not create
+another identical missing-record event.
+
+If the reason for disappearance cannot
+be confirmed, flag it for review rather
+than assuming it aged out.
+
+
+4.6 RECORDS RETURNING TO THE REPORT
+
+If a previously missing record reappears:
+
+- Match it against the existing record.
+- Do not create a duplicate.
+- Update the existing record.
+- Restore Record Status to Active.
+- Record the return in Changes from
+  Previous Report.
+
+If any source values changed while the
+record was missing, record those changes
+separately.
+
+
+4.7 PERMANENT HISTORY
+
+The master database must continue
+accumulating historical information
+beyond the rolling calendar-year period.
+
+Never replace the master database with
+only the records contained in the
+newest report.
+
+The database should become more complete
+over time, not lose historical information.
+
+
+==================================================
+SECTION 5: STANDARDIZE SOURCE INFORMATION
+==================================================
+
+Use the existing Column Dictionary and
+Settings to map source information.
+
+Rename EIN to U#.
+
+Use U# as the employee identifier.
+
+Preserve Case Number and Claim Number
+as text to prevent loss of leading zeros.
+
+Convert valid source dates into actual
+Excel date values.
+
+Leave genuinely missing dates blank.
+
+Do not estimate missing dates.
+
+Use the existing location mappings
+in Settings.
+
+Do not invent location names.
+
+If a location code is not recognized,
+preserve the original code and flag
+it for review.
+
+For Intermittent Days:
+
+Split Employee Full Name into separate
+first and last name fields.
+
+The source format is:
+
+Last Name, First Name
+
+Retrieve Earnings Basis from Claims Master
+using U# when a reliable match exists.
+
+Do not guess employee information.
+
+If an employee cannot be matched,
+flag the record for manual review.
+
+Preserve all existing program classifications.
+
+Include Continuous Leave, Intermittent Leave,
+STD, and Reduced Schedule records in
+Claims Master according to the existing
+Program Type mapping.
+
+Do not exclude a category without
+an established rule.
+
+
+==================================================
+SECTION 6: IDENTIFY EXISTING CLAIMS
+==================================================
+
+Use the existing Claims Master Record Key.
+
+Match records using:
+
+Case Number
++
+Claim Number
++
+Program Name
+
+Verify U# as an additional identity check.
+
+IMPORTANT:
+
+Claim Number alone is not sufficient.
+
+The same employee may have multiple claims.
+
+A Case Number and Claim Number combination
+may appear under different leave programs.
+
+Do not combine separate program records.
+
+Do not treat legitimate multiple claims
+as duplicates.
+
+If the same Record Key appears with
+conflicting employee identifiers,
+stop processing that record and flag
+it for review.
+
+Only remove exact duplicate rows
+within the incoming source report.
+
+Do not remove historical master records.
+
+
+==================================================
+SECTION 7: UPDATE CLAIMS MASTER
+==================================================
+
+Use the new Absence Snapshot Report
+to update Claims Master.
+
+For each incoming record:
+
+FIRST:
+
+Determine whether the Record Key
+already exists.
+
+
+IF THE CLAIM IS NEW:
+
+- Add a new row to Claims Master.
+- Populate the corresponding source fields.
+- Preserve the established column order.
+- Set Record Status to Active.
+- Set First Seen Report Date to the new
+  Report Date.
+- Set Last Seen Report Date to the new
+  Report Date.
+- Record the source file name.
+- Preserve the Record Key formula.
+- Leave HR Notes blank.
+- Record the new claim in Changes from
+  Previous Report.
+
+
+IF THE CLAIM ALREADY EXISTS:
+
+Compare the incoming information against
+the existing master record BEFORE
+overwriting any values.
+
+Identify changes to:
+
+- Case Status
+- Claim Status
+- End Date (Approved Through)
+- Max Duration Date
+
+Also update other source-managed fields
+when their values have changed.
+
+Record each tracked change separately
+in Changes from Previous Report.
+
+Include the previous value and new value.
+
+Update Last Changed Report Date when
+a tracked field changes.
+
+Update Last Seen Report Date to the
+new Report Date.
+
+Update Source Report File.
+
+Maintain Record Status as Active.
+
+
+IF THE CLAIM HAS NOT CHANGED:
+
+Do not create a change-log entry.
+
+Only update the applicable source
+tracking fields.
+
+
+IF A PREVIOUS CLAIM IS MISSING:
+
+First apply the rolling calendar-year
+rules in Section 4.
+
+If the claim has legitimately moved
+outside the reporting window, preserve
+it as a historical record.
+
+Do not automatically flag it as missing.
+
+If the claim should still appear
+within the reporting window:
+
+- Preserve the record.
+- Mark it Missing on Latest Report.
+- Record the missing-record transition.
+- Flag it for HR review.
+
+Do not assume it is closed.
+
+
+IMPORTANT:
+
+Never overwrite HR Notes.
+
+Do not replace existing values with
+blanks unless the new report explicitly
+establishes that the value was cleared
+and the field's update rules permit it.
+
+If a blank could mean missing information
+rather than a true removal, flag it.
+
+Do not automatically treat Certified
+Through Date as a confirmed continuous
+leave Approved Through Date.
+
+The existing mapping is provisional
+until Nancy confirms the authoritative
+approved-through-date source.
+
+Preserve the current approved-through
+mapping rules without inventing dates.
+
+
+==================================================
+SECTION 8: UPDATE FREQUENCY & DURATION
+==================================================
+
+Use the new Occurrence Report - F&D.
+
+Update the existing worksheet:
+
+Freq & Duration (Intermittent)
+
+Use the established Record Key:
+
+Claim Number
++
+Frequency & Duration Type
++
+Claim Start Date
+
+Preserve separate certification periods.
+
+Preserve multiple frequency and duration
+types belonging to the same claim.
+
+For each incoming record:
+
+- Identify whether it already exists.
+- Add new certification records.
+- Update matching records when changed.
+- Preserve historical certification records.
+- Maintain source tracking information.
+
+Compare these fields:
+
+- Approved Through Date
+- Frequency & Duration
+- Last Modified Date
+
+Record each change separately.
+
+Show the previous and new values.
+
+Do not automatically create a new
+certification record simply because
+the Approved Through Date changed.
+
+Do not combine different certification
+periods or types.
+
+If a changed Claim Start Date prevents
+a reliable match, flag the record
+instead of assuming it is new.
+
+If a certification is missing from
+the new report, apply Section 4 before
+classifying it as missing.
+
+If it has legitimately moved outside
+the rolling reporting period, preserve
+it without repeatedly flagging it.
+
+If it should still appear, flag it
+for review.
+
+IMPORTANT:
+
+Some Frequency & Duration records may
+not have a corresponding record in
+Claims Master.
+
+Do not delete or exclude them.
+
+Preserve the information available
+in the Frequency & Duration report.
+
+Flag unmatched claims for review.
+
+Do not invent missing claim information.
+
+
+==================================================
+SECTION 9: UPDATE ALL INTERMITTENT DAYS
+==================================================
+
+Use the new Intermittent Days report.
+
+Update the existing worksheet:
+
+All Intermittent Days
+
+Identify existing occurrences using:
+
+Claim Number
++
+Absence Occurrence Date
+
+Also verify U#.
+
+If the source contains an additional
+unique occurrence identifier, use it
+to distinguish separate occurrences.
+
+Do not assume that two occurrences
+on the same date are duplicates.
+
+
+FOR NEW OCCURRENCES:
+
+Add the occurrence to the database.
+
+Populate:
+
+- Location
+- U#
+- Employee First Name
+- Employee Last Name
+- Earnings Basis
+- Claim Number
+- Absence Occurrence Date
+- Absence Occurrence Status
+- Absence Day of Week
+- Hours Used
+
+Maintain Record Status and any existing
+system tracking fields.
+
+Record the new occurrence in
+Changes from Previous Report.
+
+
+FOR EXISTING OCCURRENCES:
+
+Compare the incoming occurrence
+against the existing record.
+
+Specifically compare:
+
+- Absence Occurrence Status
+- Hours Used
+
+If the status changed, record:
+
+Employee identifier
+Claim Number
+Occurrence Date
+Previous Status
+New Status
+
+Example:
+
+"The 3/16/2026 intermittent occurrence
+changed from Denied to Approved."
+
+If Hours Used changed, record the
+previous hours and updated hours.
+
+Each changed field must be recorded
+on a separate row.
+
+Then update the existing occurrence.
+
+
+FOR UNCHANGED OCCURRENCES:
+
+Do not create a change-log entry.
+
+Update applicable source tracking
+information only.
+
+
+FOR MISSING OCCURRENCES:
+
+First apply the rolling calendar-year
+rules in Section 4.
+
+If the occurrence date falls outside
+the documented rolling reporting period,
+preserve the historical occurrence.
+
+Do not classify it as an unexpected
+missing occurrence.
+
+If the occurrence should still appear
+within the reporting period:
+
+- Preserve the record.
+- Mark it Missing on Latest Report.
+- Record the transition once.
+- Flag it for review.
+
+Do not assume a missing occurrence
+was denied, canceled, or withdrawn.
+
+If a previously missing occurrence
+returns, restore its Active status
+and record the return.
+
+Preserve Approved, Denied, and
+Pending occurrences.
+
+Do not combine separate absence days.
+
+
+==================================================
+SECTION 10: UPDATE CHANGES FROM PREVIOUS REPORT
+==================================================
+
+This worksheet is a permanent
+historical change log.
+
+Do not clear previous entries.
+
+Do not replace historical information.
+
+Append only newly identified changes.
+
+Use the existing table:
+
+tblChanges
+
+Preserve its established column order.
+
+For every change, record the available:
+
+- Report Date
+- Location
+- U#
+- Employee Last Name
+- Claim Number
+- Occurrence Date
+- Change Type
+- Field Changed
+- Previous Value
+- New Value
+- Change Description
+
+Leave Reviewed (Y/N) and Reviewer Notes
+unchanged on existing entries.
+
+For new entries, leave reviewer fields
+blank unless I provide values.
+
+TRACK:
+
+1. New Leave
+2. Case Status Changed
+3. Claim Status Changed
+4. Approved Through Date Changed
+5. Max Duration Date Changed
+6. New Intermittent Day
+7. Intermittent Day Status Changed
+8. Intermittent Hours Changed
+9. Intermittent Day Missing on New Report
+10. F&D Changed
+11. New F&D Entry
+12. Claim Missing on New Report
+13. Claim Returned on Report
+
+Also record returned intermittent
+occurrences or F&D records when
+supported by the established rules.
+
+Each individual change must appear
+on a separate row.
+
+For example:
+
+If an employee's claim status changes
+from Pending to Approved AND their
+approved-through date changes,
+create two separate change entries.
+
+Do not combine them.
+
+Do not record unchanged information.
+
+Do not repeatedly log records that
+have legitimately moved outside the
+rolling calendar-year reporting period.
+
+Prevent duplicate change-log entries
+when processing the same report.
+
+Use the report date, record identity,
+change type, field, and previous/new
+values to identify duplicate events.
+
+IMPORTANT:
+
+Always capture previous values
+BEFORE updating the master records.
+
+
+==================================================
+SECTION 11: REFRESH WEEKLY REVIEW- CONTINUOUS
+==================================================
+
+After updating Claims Master,
+refresh the existing worksheet:
+
+Weekly Review- Continuous
+
+Use Claims Master as the source.
+
+Only review records classified as
+Continuous.
+
+Preserve the existing columns.
+
+Create one row for each separate
+review concern.
+
+
+1. DENIED CLAIM
+
+Flag newly denied claims.
+
+Also flag denied claims whose
+Case Status is not Closed.
+
+Do not repeatedly flag historical
+closed denied claims unless the
+denial is new in the current update.
+
+Review:
+
+"Denied Claim"
+
+
+2. OVERDUE CLAIM EXTENSION
+
+Identify continuous claims where:
+
+- Case Status is not Closed.
+- Approved Through Date is earlier
+  than the Run Date.
+
+Review:
+
+"Review for Overdue Claim Extension"
+
+IMPORTANT:
+
+The approved-through-date source
+has not yet been confirmed by Nancy.
+
+Until confirmed, treat this flag
+as provisional and clearly identify
+that limitation in the update summary.
+
+
+3. APPROACHING MAXIMUM DURATION
+
+Identify continuous claims where:
+
+Max Duration Date is between
+the Run Date and 45 days afterward.
+
+Use the warning period in Settings.
+
+Review:
+
+"Approaching Maximum Benefit Duration End"
+
+Do not flag blank Max Duration Dates.
+
+
+4. MISSING CLAIM
+
+Identify continuous claims marked:
+
+"Missing on Latest Report"
+
+Review:
+
+"Check Leave Status- Missing on New Report"
+
+Do not include claims confirmed to
+have legitimately moved outside
+the rolling reporting period.
+
+
+5. MISSING APPROVED THROUGH DATE
+
+Identify open continuous claims
+without the required date.
+
+Review:
+
+"Review - Missing Approved Through Date"
+
+
+IMPORTANT:
+
+Do not flag closed historical claims
+solely because their dates are in
+the past.
+
+Do not invent missing dates.
+
+Preserve existing Reviewer Notes.
+
+Match existing reviewer notes using
+the claim's full identity, including
+Program Name, and the specific
+review concern.
+
+If a reliable match is unavailable,
+do not transfer the note to another
+claim.
+
+Rebuild only the review results,
+not Claims Master.
+
+
+==================================================
+SECTION 12: REFRESH WEEKLY REVIEW- INTERMITTENT
+==================================================
+
+The existing worksheet is:
+
+Weekly Review- Intermittent
+
+This worksheet contains formulas
+that automatically reference
+All Intermittent Days.
+
+DO NOT overwrite the formulas.
+
+DO NOT paste new data over the
+formula-generated results.
+
+Verify that the formulas remain
+intact after updating the database.
+
+The review must display:
+
+1. Approved occurrences within
+   the previous 14 calendar days.
+
+2. Denied occurrences within
+   the previous 14 calendar days.
+
+3. ALL Pending occurrences,
+   regardless of occurrence date.
+
+Use Run Date and LookbackDays
+from Settings.
+
+For Pending occurrences older
+than 14 days, display:
+
+"Pending More Than 14 Days"
+
+Do not repeat the occurrence status
+in the Review column unless an
+additional concern exists.
+
+Exclude records marked missing
+from the latest report from the
+current live review.
+
+Preserve them in All Intermittent Days.
+
+Verify that the worksheet refreshes
+correctly and contains no formula errors.
+
+Do not exclude a historical Pending
+occurrence solely because it is
+outside the rolling reporting period.
+
+If its current status cannot be
+verified, flag it for manual review
+rather than silently removing it.
+
+
+==================================================
+SECTION 13: UPDATE REPORT TRACKING
+==================================================
+
+After all updates are complete,
+append one new row to:
+
+Update Log
+
+Use the existing tblUpdateLog table.
+
+Record:
+
+- Run Date
+- Report Date
+- Source Report File
+- Run By
+- Claims Rows In Report
+- Intermittent Day Rows In Report
+- F&D Rows In Report
+- New Records
+- Changed Records
+- Missing On Report
+- Returned On Report
+- Exact Duplicates Removed
+- Unmapped Location Codes
+- Notes
+
+Count actual changes made during
+this update.
+
+Do not estimate record counts.
+
+Do not count unchanged records
+as changed records.
+
+Do not create a successful update-log
+entry if processing was incomplete.
+
+If an update fails, explain what
+was completed and what remains
+unprocessed.
+
+Do not advance the Latest Report Date
+until the update is fully validated.
+
+
+==================================================
+SECTION 14: FINAL VALIDATION
+==================================================
+
+Before confirming completion:
+
+1. Verify that Claims Master contains
+   all previously stored claims.
+
+2. Verify that new claims were added
+   without creating duplicates.
+
+3. Verify that existing claims were
+   updated correctly.
+
+4. Verify that historical claims
+   were not deleted.
+
+5. Verify that all legitimate
+   intermittent occurrences remain.
+
+6. Verify that frequency and duration
+   records were preserved.
+
+7. Verify that changed values were
+   recorded before being overwritten.
+
+8. Verify that historical change-log
+   entries were preserved.
+
+9. Verify that HR Notes and Reviewer
+   Notes were not overwritten.
+
+10. Verify that Record Keys remain
+    accurate and formulas are intact.
+
+11. Verify that the Weekly Review
+    worksheets display the correct
+    information.
+
+12. Verify that Settings and the
+    Column Dictionary remain intact.
+
+13. Verify that dates are correctly
+    formatted.
+
+14. Verify that the newest report
+    has been processed only once.
+
+15. Verify that the Update Log
+    accurately reflects the results.
+
+16. Verify that records outside the
+    rolling reporting period were
+    preserved without being incorrectly
+    classified as missing.
+
+17. Verify that records missing within
+    the reporting period were identified
+    for review.
+
+18. Verify that no historical records
+    were removed due to the rolling
+    calendar-year cutoff.
+
+If any validation fails, do not
+report the update as successful.
+
+Explain the discrepancy and identify
+which records require review.
+
+
+==================================================
+SECTION 15: PROVIDE WEEKLY SUMMARY
+==================================================
+
+When the update is finished,
+provide a summary in this format:
+
+WEEKLY LEAVE DATABASE UPDATE SUMMARY
+
+Report Date:
+Date Updated:
+Source File:
+Rolling Reporting Period:
+
+CLAIMS MASTER
+- New Claims:
+- Existing Claims Updated:
+- Claims Missing Within Reporting Period:
+- Claims Returned:
+- Historical Claims Preserved:
+
+INTERMITTENT OCCURRENCES
+- New Occurrences:
+- Occurrence Status Changes:
+- Hours Changed:
+- Pending Occurrences:
+- Historical Occurrences Preserved:
+
+FREQUENCY & DURATION
+- New Certifications:
+- Updated Certifications:
+- Missing Certifications:
+- Historical Certifications Preserved:
+
+WEEKLY REVIEW - CONTINUOUS
+- Denied Claims:
+- Overdue Extension Reviews:
+- Approaching Maximum Duration:
+- Missing Claims:
+- Missing Approved Through Dates:
+
+DATA VALIDATION
+- Duplicate Source Rows Removed:
+- Unmatched Records:
+- Unmapped Location Codes:
+- Records Outside Rolling Window:
+- Other Issues:
+
+FINAL STATUS:
+
+SUCCESSFUL
+or
+REQUIRES REVIEW
+
+If successful, confirm that the
+existing master database was updated.
+
+If review is required, explain
+exactly what needs attention.
+
+Do not claim that the update was
+completed unless all required
+operations and validation checks
+were successfully performed.
+
+
+==================================================
+SECTION 16: PERMANENT INSTRUCTIONS
+==================================================
+
+This is an ongoing weekly process.
+
+The master database must continue
+growing and preserving historical
+information over time.
+
+Each new report must be compared
+against the existing database.
+
+Never replace the entire database
+with the newest report.
+
+Never delete historical information
+simply because it is missing from
+the current report.
+
+Never combine legitimate separate
+claims or occurrences.
+
+Never guess missing information.
+
+Never overwrite manually entered
+HR information.
+
+Never change the workbook structure
+without my permission.
+
+Prioritize accuracy, record integrity,
+and traceability over speed.
+
+The final result must be an updated,
+accurate, permanent leave database
+that is ready for the next weekly report.
