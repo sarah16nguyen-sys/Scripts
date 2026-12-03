@@ -1,0 +1,12 @@
+Load the 'Absence Snapshot Report' tab of the attached leave report (Latrobe 12-2-26.xlsx) into the 'Claims Master' table (tblClaims) in this workbook. This is the one-time baseline load. Do not create tabs, rename anything, or change any other tab.
+
+1. Match report columns to the table headers by name. The 'Column Dictionary' tab lists each Claims Master column and its source. Renames: EIN becomes U#. Certified Through Date goes into 'End Date (Approved Through)'. The report has no separate End Date, so do not substitute any other date.
+2. Location: replace each code with its Display Label from Settings > tblLocationMap and keep the original code in 'Location Code (Raw)'. If a code is not in the map, keep the code and tell me. Never guess a label.
+3. Claim Category: set from Program Type using Settings > tblProgramMap.
+4. Data types: U# is a number. Case Number and Claim Number are text (keep leading zeros). Dates become real dates (the report has them as yyyy-mm-dd text). Blank stays blank; never enter 0.
+5. Tracking columns: Record Status = Active. First Seen, Last Seen and Last Changed Report Date = 12/2/2026 (from the file name). Source Report File = the file name. Do not write the Record Key column (it is a formula) or HR Notes.
+6. Keep every row (expect 486: 240 Continuous, 181 Intermittent, 64 STD, 1 Reduced Schedule). Do not combine rows. 18 continuous claims share Case Number and Claim Number but have different Program Names; they are separate rows. Remove a row only if every field is identical to another row (expect none).
+7. Sort A to Z by Employee Last Name, then Employee First Name, then U# ascending. No colors or extra formatting.
+8. Do not touch the formula in cell A2 of 'Continuous Claims' or 'Intermittent Claims'.
+
+When done, tell me: rows loaded by Program Type, any unmapped location codes, how many rows have a blank End Date (expect 8, all STD), and whether 'Continuous Claims' and 'Intermittent Claims' now show rows with no errors.
