@@ -1,0 +1,14 @@
+Using the 'Claims Master' tab, rebuild 'Weekly Review- Continuous' and add the baseline row to 'Update Log'. Do not change any other tab or any headers.
+
+Weekly Review- Continuous: clear the rows below the header and rebuild from Claims Master rows where Claim Category = Continuous and Record Status = Active. Use today's date as the Run Date (also in Settings). Write one row per flag, so an employee with two flags gets two rows. Fill the columns in the existing header order. Report Date = 12/2/2026. Detail is a short plain-English reason, such as 'Approved through 11/30/2026; case still Open'.
+Flags (Review text must match exactly):
+- 'Denied Claim': Claim Status = Denied AND Case Status is not Closed. On this baseline load, do not count anything as newly denied.
+- 'Review for Overdue Claim Extension': End Date (Approved Through) is before Run Date AND Case Status is not Closed.
+- 'Approaching Maximum Benefit Duration End': Max Duration Date is from Run Date through Run Date + 45 days. A blank date never triggers.
+- 'Check Leave Status- Missing on New Report': Record Status = Missing on Latest Report. None expected on baseline.
+- 'Review - Missing Approved Through Date': Case Status is not Closed AND End Date is blank.
+Review Source = 'Continuous Claims'. Never flag a Closed claim just because its dates are in the past. Sort A to Z by Employee Last Name, then First Name, then U#. Keep the header frozen. No colors.
+
+Update Log: add one row. Run Date = today; Report Date = 12/2/2026; Source Report File = 'Latrobe 12-2-26.xlsx'; Run By = Sarah Nguyen; Claims Rows In Report = 486; Intermittent Day Rows In Report = 428; F&D Rows In Report = 90; New, Changed, Missing and Returned = 0; Exact Duplicates Removed = the number you removed in Scripts 1 to 3; Unmapped Location Codes = any you reported; Notes = 'Baseline load'. Do not write anything to 'Changes from Previous Report'.
+
+Tell me how many rows each flag produced. As of 12/3/2026 I expect 7 Overdue rows (6 people), and 0 for each of the other four flags.
