@@ -1,0 +1,18 @@
+Attached is this week's leave report from Nancy. Update this workbook using the rules on the 'Update Rules' tab. Do not rename, reorder, add or delete tabs or columns, do not add colors, and do not change Settings, Start Here, Update Rules or Column Dictionary.
+
+First, check and stop if anything fails (make no changes and tell me why):
+- The report has the tabs 'Absence Snapshot Report', 'Occurrence Report - F&D' and 'Intermittent Days', with the expected headers.
+- Report Date (from the file name; ask me if there is none) is later than the latest Report Date in 'Update Log'.
+- Each tab's row count is within 25% of the last run.
+
+Then:
+1. Clean the incoming data the same way as the baseline load. EIN becomes U#. Names are split on the Intermittent Days tab. Earnings Basis comes from Claims Master by U#. Locations are relabeled using Settings and the raw code is kept. Dates are real dates. Case and Claim Numbers are text. Read only columns A to P of Intermittent Days. Certified Through Date goes to 'End Date (Approved Through)', and do not substitute any other date.
+2. Match rows to the master tables with their Record Key. Claims: Case Number + Claim Number + Program Name. Intermittent days: Claim Number + Absence Occurrence Date. F&D: Claim Number + F&D Type + Claim Start Date.
+3. Compare the incoming values with the current master values BEFORE changing anything. Write the changes to 'Changes from Previous Report', one change per row, with Report Date, Change Type, source tab, first five columns, Claim Number, Occurrence Date if relevant, Field Changed, Old Value, New Value, and a plain-English Change Description. Then update the master. Change types and tracked fields are on 'Update Rules'. Do not log unchanged data. Never write the same change twice.
+4. New keys are added with Record Status = Active and First Seen = Report Date, and logged as New Leave, New Intermittent Day or New F&D Entry. Existing keys get Last Seen updated. Keys not on the report are never deleted and are not assumed closed: set Record Status = 'Missing on Latest Report' and log them once. If a missing key returns, set it back to Active and log 'Claim Returned on Report'.
+5. Remove only rows that are identical in every field. Never touch HR Notes, Reviewed (Y/N) or Reviewer Notes.
+6. Sort the master tabs A to Z by last name, first name, then U#. Sort 'Changes from Previous Report' by Report Date newest first, then last name, first name, U#.
+7. Rebuild 'Weekly Review- Continuous' with the five flags exactly as in Script 4, and keep existing Reviewer Notes by U# + Claim Number + Review. A claim is newly denied if it is new and Denied, or its Claim Status changed to Denied. Do not touch the formulas in 'Continuous Claims', 'Intermittent Claims' or 'Weekly Review- Intermittent' (cells A2 and J2).
+8. Add one row to 'Update Log' with the counts for this run.
+
+Finish with a short summary: counts by change type, new flags on 'Weekly Review- Continuous', Pending intermittent days, unmapped location codes, and anything I should look at.
