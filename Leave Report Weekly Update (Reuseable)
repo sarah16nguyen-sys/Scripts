@@ -1,18 +1,92 @@
-Attached is this week's leave report from Nancy. Update this workbook using the rules on the 'Update Rules' tab. Do not rename, reorder, add or delete tabs or columns, do not add colors, and do not change Settings, Start Here, Update Rules or Column Dictionary.
+ROLLING CALENDAR-YEAR REPORTING RULES
 
-First, check and stop if anything fails (make no changes and tell me why):
-- The report has the tabs 'Absence Snapshot Report', 'Occurrence Report - F&D' and 'Intermittent Days', with the expected headers.
-- Report Date (from the file name; ask me if there is none) is later than the latest Report Date in 'Update Log'.
-- Each tab's row count is within 25% of the last run.
+IMPORTANT:
 
-Then:
-1. Clean the incoming data the same way as the baseline load. EIN becomes U#. Names are split on the Intermittent Days tab. Earnings Basis comes from Claims Master by U#. Locations are relabeled using Settings and the raw code is kept. Dates are real dates. Case and Claim Numbers are text. Read only columns A to P of Intermittent Days. Certified Through Date goes to 'End Date (Approved Through)', and do not substitute any other date.
-2. Match rows to the master tables with their Record Key. Claims: Case Number + Claim Number + Program Name. Intermittent days: Claim Number + Absence Occurrence Date. F&D: Claim Number + F&D Type + Claim Start Date.
-3. Compare the incoming values with the current master values BEFORE changing anything. Write the changes to 'Changes from Previous Report', one change per row, with Report Date, Change Type, source tab, first five columns, Claim Number, Occurrence Date if relevant, Field Changed, Old Value, New Value, and a plain-English Change Description. Then update the master. Change types and tracked fields are on 'Update Rules'. Do not log unchanged data. Never write the same change twice.
-4. New keys are added with Record Status = Active and First Seen = Report Date, and logged as New Leave, New Intermittent Day or New F&D Entry. Existing keys get Last Seen updated. Keys not on the report are never deleted and are not assumed closed: set Record Status = 'Missing on Latest Report' and log them once. If a missing key returns, set it back to Active and log 'Claim Returned on Report'.
-5. Remove only rows that are identical in every field. Never touch HR Notes, Reviewed (Y/N) or Reviewer Notes.
-6. Sort the master tabs A to Z by last name, first name, then U#. Sort 'Changes from Previous Report' by Report Date newest first, then last name, first name, U#.
-7. Rebuild 'Weekly Review- Continuous' with the five flags exactly as in Script 4, and keep existing Reviewer Notes by U# + Claim Number + Review. A claim is newly denied if it is new and Denied, or its Claim Status changed to Denied. Do not touch the formulas in 'Continuous Claims', 'Intermittent Claims' or 'Weekly Review- Intermittent' (cells A2 and J2).
-8. Add one row to 'Update Log' with the counts for this run.
+The new Leave Administration report contains
+a rolling calendar year's worth of information.
 
-Finish with a short summary: counts by change type, new flags on 'Weekly Review- Continuous', Pending intermittent days, unmapped location codes, and anything I should look at.
+The Master Leave Database is a permanent
+historical database and must not be limited
+to the rolling reporting period.
+
+Each week, compare the newest report against
+the existing master database.
+
+1. NEW RECORDS
+
+Identify any claims, intermittent occurrences,
+or frequency and duration records that appear
+in the new report but do not already exist
+in the master database.
+
+Add these records without creating duplicates.
+
+2. EXISTING RECORDS
+
+Identify records appearing in both the new
+report and the master database.
+
+Compare their information.
+
+If nothing changed, preserve the record.
+
+If information changed, record the previous
+and new values in Changes from Previous Report
+before updating the existing record.
+
+3. HISTORICAL RECORDS
+
+Never delete historical records simply because
+they no longer appear in the newest report.
+
+The master database must preserve information
+from all previously processed reports.
+
+4. RECORDS OUTSIDE THE ROLLING WINDOW
+
+Determine the reporting period covered by
+the new report.
+
+If an existing record no longer appears because
+it falls outside the reporting period, preserve
+the record without flagging it as an unexpected
+missing claim.
+
+Do not assume that an old claim is closed.
+
+Do not determine whether a claim falls outside
+the reporting window solely from its Start Date.
+
+Use the report's documented inclusion rules
+and the relevant record dates.
+
+If the reason for disappearance cannot be
+confirmed, flag the record for manual review.
+
+5. RECORDS MISSING WITHIN THE REPORTING WINDOW
+
+If an existing record should still appear
+within the current report's coverage but is
+missing, flag it for review.
+
+Do not delete the record.
+
+Do not automatically change its claim status.
+
+6. WEEK-OVER-WEEK CHANGES
+
+The Changes from Previous Report worksheet
+must record only genuine new information,
+changes, and report-presence transitions.
+
+Do not repeatedly log unchanged historical
+records.
+
+7. PERMANENT HISTORY
+
+The master database must continue accumulating
+historical claims and occurrences beyond
+the rolling calendar-year reporting period.
+
+Never replace the master database with only
+the records contained in the newest report.
