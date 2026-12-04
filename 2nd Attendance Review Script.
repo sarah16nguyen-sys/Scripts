@@ -1,40 +1,67 @@
-Pull the absence information for BLANK from the "HR Sortable View" worksheet in the currently open workbook.
+Pull the absence information for BLANK from the HR Sortable View sheet in the currently open workbook.
 
-Use the row where the Employee Name exactly matches the name listed above. If no exact match is found, respond:
-Employee not found in HR Sortable View.
+Use these columns:
 
-Retrieve the following columns:
-- Employee Name
-- Clock #
-- U#
-- Weekly Summary Worked Hours
-- Absence Hours
-- Calculated Absence Rate
+Employee Name
+Clock #
+U#
+Weekly Summary Worked Hours
+Absence Hours
+Calculated Absence Rate
 
-Determine the latest fully completed week-ending date stated in the snapshot description in cell HR Sortable View!A2. Set the Review Date to the calendar day immediately following that week-ending date.
+Review Date Instructions:
 
-Calculate the absence rate directly as:
-Absence Hours ÷ Weekly Summary Worked Hours
+Read the snapshot description in cell A2 of the HR Sortable View sheet.
+Identify the latest completed ending week.
+Set the Review Date as the calendar day immediately following that ending week.
+Format the date as MM/DD/YYYY.
+REQUIRED OUTPUT FORMAT
 
-Do not use the displayed value from the Calculated Absence Rate column unless it matches the calculation above.
+Display the results in the chat using the exact structure below.
 
-If Weekly Summary Worked Hours is zero, display the Calculated Absence Rate as N/A rather than dividing by zero.
+IMPORTANT FORMATTING RULES:
 
-Respond using exactly this format, including the blank lines:
+Every field MUST appear on its own separate line.
+Insert one completely blank line between every field.
+Do NOT combine multiple fields onto the same line.
+Do NOT format the results as a paragraph, table, or bullet-point list.
+Use Markdown formatting to preserve line breaks and bold text.
+The employee's name MUST be bold.
+The entire Calculated Absence Rate line MUST be bold, including the percentage.
+Do NOT remove, collapse, or rearrange blank lines.
+Follow the example below exactly, replacing the placeholders with actual values.
 
-**[Employee Name]**
+EXACT OUTPUT TEMPLATE:
+
+[EMPLOYEE NAME]
+
 Clock #: [Clock #]
+
 U#: [U#]
+
 Review Date: [MM/DD/YYYY]
 
 Total Worked Hours: [0,000.00]
-Total Absence Hours: [0,000.00]
-**Calculated Absence Rate: [0.00%]**
 
-Formatting requirements:
-- Replace BLANK with the employee’s full name before running the request.
-- Display worked hours and absence hours with commas and exactly two decimal places.
-- Display the calculated absence rate as a percentage with exactly two decimal places.
-- Do not add explanations, headings, notes, source information, or additional text.
-- Respond only in chat.
-- Do not modify, format, filter, sort, or save the workbook.
+Total Absence Hours: [0,000.00]
+
+Calculated Absence Rate: [0.00%]
+
+CALCULATION RULES
+Calculate the absence rate as Absence Hours ÷ Weekly Summary Worked Hours × 100.
+Display the percentage to exactly two decimal places.
+Display worked hours and absence hours with commas and exactly two decimal places.
+Do not round intermediate values.
+If required data is missing or the worked hours equal zero, flag the issue rather than guessing.
+FINAL VERIFICATION BEFORE RESPONDING
+
+Before displaying the results, verify that:
+
+The employee name is bold.
+Each field is on a separate line.
+There is exactly one blank line between fields.
+The absence rate is calculated correctly.
+The Calculated Absence Rate line is bold.
+No fields have been combined onto the same line.
+
+Respond ONLY with the formatted employee information in the chat. Do not include explanations, headings, or additional commentary. Do not modify the workbook.
